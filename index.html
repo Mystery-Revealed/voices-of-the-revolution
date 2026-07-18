@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Voices of the Revolution</title>
+<style>
+  /* ===== Voices of the Revolution — self-contained, no external resources ===== */
+  :root{
+    --parchment:#f4e9d2;
+    --parchment-deep:#e9d8b4;
+    --ink:#3a2a18;
+    --ink-soft:#6a533a;
+    --navy:#26364a;        /* Texian blue */
+    --navy-deep:#1a2635;
+    --clay:#b5502e;
+    --clay-deep:#8f3c20;
+    --amber:#d98a2b;
+    --amber-deep:#b5701c;
+    --gold:#c79a3b;
+    --card:#fffaf0;
+    --line:#cbb68d;
+    --shadow:0 6px 22px rgba(58,42,24,.18);
+    --focus:#1c62d6;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 50% -10%, #fbf3df 0%, var(--parchment) 55%, var(--parchment-deep) 100%);
+    line-height:1.5;
+    font-size:17px;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:18px 16px 24px;}
+
+  /* ---- Header ---- */
+  header.app-head{position:relative;text-align:center;margin-bottom:14px;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);}
+  header.app-head .hero-bg{
+    position:absolute;inset:0;
+    background:
+      url('assets/images/hero.jpg') center 55% / cover no-repeat,
+      linear-gradient(160deg,#241608 0%,#432a16 42%,#6a3a1c 72%,#8a4a22 100%);
+  }
+  header.app-head .hero-overlay{
+    position:absolute;inset:0;
+    background:
+      radial-gradient(120% 90% at 50% 0%, rgba(0,0,0,0) 40%, rgba(20,12,6,.55) 100%),
+      linear-gradient(180deg, rgba(26,16,8,.55) 0%, rgba(26,16,8,.30) 45%, rgba(26,16,8,.72) 100%);
+  }
+  header.app-head .hero-inner{position:relative;padding:34px 18px 28px;}
+  header.app-head .eyebrow{
+    display:inline-block;font-size:12px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;
+    color:var(--gold);margin-bottom:8px;text-shadow:0 1px 4px rgba(0,0,0,.5);
+  }
+  header.app-head h1{
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:clamp(28px,5.6vw,46px);
+    margin:0 0 10px;
+    color:#fff8ea;
+    letter-spacing:.3px;
+    text-shadow:0 2px 12px rgba(0,0,0,.5);
+  }
+  header.app-head p.lede{
+    margin:0 auto;max-width:660px;
+    font-size:clamp(15px,2.4vw,18px);
+    color:#f3e9d2;
+    text-shadow:0 1px 6px rgba(0,0,0,.45);
+  }
+  header.app-head p.lede .star{color:var(--amber);font-weight:700;}
+
+  /* ---- Gallery grid ---- */
+  .gallery{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+    margin:16px 0;
+  }
+  @media (max-width:860px){ .gallery{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:430px){ .gallery{grid-template-columns:1fr;} }
+
+  /* ---- Flip card ---- */
+  :root{ --card-h:492px; }
+  @media (max-width:860px) and (min-width:431px){ :root{ --card-h:468px; } }
+  .card-slot{ perspective:1500px; }
+  .flip-card{ position:relative; width:100%; height:var(--card-h); }
+  .flip-inner{
+    position:relative;width:100%;height:100%;
+    transition:transform .55s cubic-bezier(.2,.7,.3,1);
+    transform-style:preserve-3d;
+  }
+  .flip-card.is-flipped .flip-inner{ transform:rotateY(180deg); }
+  .flip-face{
+    position:absolute;inset:0;
+    -webkit-backface-visibility:hidden;backface-visibility:hidden;
+    border-radius:16px;
+    border:2px solid var(--line);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+    background:var(--card);
+    display:flex;flex-direction:column;
+  }
+
+  /* front is a button that fills the card */
+  button.flip-front{
+    inset:0;padding:0;margin:0;border:2px solid var(--line);
+    background:var(--card);color:inherit;font:inherit;text-align:left;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .flip-front .portrait{
+    position:relative;flex:1 1 auto;min-height:0;width:100%;
+    background:linear-gradient(160deg,#e7d7b3,#d8c49a);
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
+  }
+  .flip-front .portrait img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+  }
+  .flip-front .portrait .monogram{
+    font-family:Georgia,serif;font-size:44px;font-weight:700;color:#a98b58;
+    letter-spacing:2px;text-shadow:0 1px 0 #fff6e2;
+  }
+  .flip-front .portrait .mono-sub{position:absolute;bottom:14px;font-size:12px;color:#8a7145;letter-spacing:1px;}
+  .flip-front .front-cap{
+    padding:10px 12px;background:var(--navy-deep);color:#fff;text-align:center;
+  }
+  .flip-front .front-cap .tag{
+    display:block;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;
+    color:var(--gold);margin-bottom:2px;
+  }
+  .flip-front .front-cap .nm{ font-family:Georgia,serif;font-size:17px;line-height:1.2;display:block; }
+  .flip-front .front-cap .tapme{ font-size:12px;color:#c8d3df;margin-top:3px;display:block; }
+  .flip-front.has-letter .front-cap{ background:var(--clay-deep); }
+  .flip-front.has-letter .front-cap .tag{ color:#ffe0b0; }
+  .flip-front .letter-flag{
+    position:absolute;top:10px;left:10px;z-index:2;
+    background:rgba(143,60,32,.94);color:#fff;font-size:11px;font-weight:700;
+    letter-spacing:.4px;text-transform:uppercase;padding:4px 9px;border-radius:999px;
+    box-shadow:0 2px 8px rgba(0,0,0,.3);
+  }
+
+  /* back face */
+  .flip-back{ transform:rotateY(180deg);padding:14px 14px 12px;text-align:left; }
+  .flip-back .kicker{
+    display:inline-block;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
+    color:var(--clay-deep);margin-bottom:2px;
+  }
+  .flip-back h2{
+    font-family:Georgia,serif;font-size:clamp(17px,2.6vw,20px);
+    margin:0 0 6px;color:var(--navy-deep);
+  }
+  .flip-back .scrollbox{overflow-y:auto;flex:1 1 auto;padding-right:3px;margin-right:-3px;}
+  .flip-back .scrollbox.has-more{
+    -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 16px),transparent 100%);
+    mask-image:linear-gradient(180deg,#000 calc(100% - 16px),transparent 100%);
+  }
+  .flip-back .story{margin:0 0 8px;font-size:14px;line-height:1.5;color:var(--ink);}
+  .voice{
+    border-left:3px solid var(--amber);background:#fbf1dc;
+    border-radius:0 8px 8px 0;padding:7px 10px;margin:0 0 4px;
+  }
+  .voice .vlabel{
+    display:block;font-size:9.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;
+    color:var(--amber-deep);margin-bottom:2px;
+  }
+  .voice .vtext{margin:0;font-family:Georgia,serif;font-style:italic;font-size:13.5px;color:var(--ink);}
+  .voice .vnote{margin:3px 0 0;font-size:11px;color:var(--ink-soft);}
+  .found{
+    margin-top:8px;padding:7px 10px;border:1px dashed var(--navy);border-radius:8px;
+    background:#eef2f6;
+  }
+  .found .flabel{
+    display:block;font-size:9.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;
+    color:var(--navy);margin-bottom:2px;
+  }
+  .found p{margin:0;font-size:12.5px;color:var(--navy-deep);}
+  .back-controls{display:flex;gap:8px;margin-top:9px;align-items:center;}
+  .back-btn{
+    border:0;border-radius:8px;padding:8px 12px;font-size:13px;font-weight:700;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .flip-back-btn{ background:#e7dcc4;color:var(--ink);border:1.5px solid var(--line); }
+  .flip-back-btn:hover{ background:#dccbab; }
+  .letter-btn{ background:var(--clay);color:#fff;flex:1 1 auto;text-align:center; }
+  .letter-btn:hover{ background:var(--clay-deep); }
+
+  button:focus-visible, [tabindex]:focus-visible, .gloss:focus-visible{
+    outline:3px solid var(--focus);outline-offset:2px;border-radius:10px;
+  }
+  button.flip-front:focus-visible{ outline-offset:-3px; }
+
+  /* reduced motion: swap faces, no 3D spin */
+  @media (prefers-reduced-motion:reduce){
+    .flip-inner{transition:none;transform:none !important;}
+    .flip-face{backface-visibility:visible;}
+    .flip-back{transform:none;display:none;}
+    .flip-front{display:flex;}
+    .flip-card.is-flipped .flip-front{display:none;}
+    .flip-card.is-flipped .flip-back{display:flex;}
+  }
+
+  /* ---- Letter modal ---- */
+  .letter-overlay{
+    position:fixed;inset:0;z-index:50;
+    background:rgba(20,12,6,.72);
+    display:flex;align-items:center;justify-content:center;padding:16px;
+    opacity:0;visibility:hidden;transition:opacity .25s ease;
+  }
+  .letter-overlay.open{opacity:1;visibility:visible;}
+  .letter-modal{
+    position:relative;width:min(640px,100%);max-height:min(88vh,860px);
+    display:flex;flex-direction:column;
+    background:var(--card);border-radius:16px;overflow:hidden;
+    box-shadow:0 18px 60px rgba(0,0,0,.5);
+    transform:translateY(12px) scale(.98);transition:transform .25s ease;
+  }
+  .letter-overlay.open .letter-modal{transform:none;}
+  .letter-head{
+    background:var(--navy-deep);color:#fff;padding:14px 46px 14px 18px;flex:0 0 auto;
+  }
+  .letter-head .lh-eyebrow{
+    font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);
+  }
+  .letter-head h2{font-family:Georgia,serif;font-size:clamp(18px,3.4vw,23px);margin:3px 0 0;}
+  .letter-head .lh-hint{font-size:12.5px;color:#cdd7e2;margin:6px 0 0;}
+  .letter-head .lh-hint b{color:var(--amber);}
+  .letter-close{
+    position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;
+    border:0;background:rgba(255,255,255,.15);color:#fff;font-size:20px;line-height:1;cursor:pointer;
+  }
+  .letter-close:hover{background:rgba(255,255,255,.3);}
+
+  .letter-scroll{
+    position:relative;overflow-y:auto;flex:1 1 auto;
+    padding:22px clamp(16px,4vw,34px) 26px;
+    background-color:#f2e6c8;
+    background-image:
+      radial-gradient(120% 60% at 50% 0%, rgba(251,242,220,.74) 0%, rgba(242,230,200,.74) 55%, rgba(234,217,180,.74) 100%),
+      url('assets/images/letter-parchment.jpg');
+    background-repeat:no-repeat, repeat-y;
+    background-size:100% 100%, 100% 900px;
+    background-position:0 0, center top;
+    color:#402d17;
+  }
+  /* subtle aged edges on the parchment */
+  .letter-scroll::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    box-shadow:inset 0 0 60px rgba(120,86,40,.28);
+    background:
+      radial-gradient(80% 50% at 12% 8%, rgba(150,110,54,.10), transparent 60%),
+      radial-gradient(70% 50% at 90% 92%, rgba(150,110,54,.12), transparent 60%);
+  }
+  .letter-body{position:relative;font-family:Georgia,"Times New Roman",serif;font-size:16px;line-height:1.75;max-width:56ch;margin:0 auto;}
+  .letter-body .l-place{text-align:right;font-size:14px;color:#6a4e29;margin:0 0 14px;font-style:italic;}
+  .letter-body .l-to{font-weight:700;font-size:17px;margin:0 0 4px;}
+  .letter-body .l-salute{margin:0 0 12px;}
+  .letter-body p{margin:0 0 13px;}
+  .letter-body .l-vow{font-weight:700;color:var(--clay-deep);font-style:normal;}
+  .letter-body .l-sign{margin-top:18px;line-height:1.4;}
+  .letter-body .l-sign .nm{font-size:18px;}
+  .letter-body .l-ps{font-size:14.5px;color:#5a4222;border-top:1px solid rgba(120,86,40,.3);padding-top:12px;margin-top:6px;}
+
+  /* glossable words */
+  .gloss{
+    font:inherit;color:#7a3a12;background:rgba(217,138,43,.16);
+    border:0;border-bottom:2px dotted var(--amber-deep);border-radius:3px;
+    padding:0 2px;margin:0;cursor:pointer;white-space:normal;
+  }
+  .gloss::after{content:"\00A0\1F4D6";font-size:.72em;opacity:.6;}
+  .gloss:hover{background:rgba(217,138,43,.32);}
+  .gloss.is-active{background:var(--amber);color:#3a2410;border-bottom-color:transparent;}
+
+  .gloss-pop{
+    position:absolute;z-index:5;width:min(260px,74vw);
+    background:var(--navy-deep);color:#fff8ea;border-radius:10px;
+    padding:10px 12px 11px;box-shadow:0 8px 24px rgba(0,0,0,.4);
+    font-family:"Segoe UI",system-ui,sans-serif;
+  }
+  .gloss-pop[hidden]{display:none;}
+  .gloss-pop .gp-arrow{
+    position:absolute;top:-7px;width:14px;height:14px;background:var(--navy-deep);
+    transform:rotate(45deg);border-radius:2px;
+  }
+  .gloss-pop .gp-word{display:block;font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--gold);margin-bottom:3px;}
+  .gloss-pop .gp-def{font-size:14px;line-height:1.4;}
+  .gloss-pop .gp-close{
+    position:absolute;top:5px;right:6px;width:22px;height:22px;border:0;border-radius:50%;
+    background:transparent;color:#cdd7e2;font-size:15px;cursor:pointer;line-height:1;
+  }
+  .gloss-pop .gp-close:hover{color:#fff;}
+
+  .letter-foot{
+    flex:0 0 auto;background:#f0e6cf;border-top:1px solid var(--line);
+    padding:10px 16px;text-align:center;font-size:12px;color:var(--ink-soft);
+  }
+
+  /* ---- Footer ---- */
+  footer.app-foot{ text-align:center;margin:20px 0 8px;font-size:13px;color:var(--ink-soft); }
+
+  .sr-only{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+    clip:rect(0,0,0,0);white-space:nowrap;border:0;
+  }
+  body.modal-open{overflow:hidden;}
+
+  @media (max-width:430px){
+    :root{ --card-h:420px; }
+    .letter-body{font-size:15.5px;}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="app-head">
+      <div class="hero-bg" id="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-inner">
+        <span class="eyebrow">Texas Revolution &middot; 1835&ndash;1836</span>
+        <h1>Voices of the Revolution</h1>
+        <p class="lede">Eight people lived the fight for Texas. Tap a portrait to hear their story &mdash; and see where <strong>April 1836</strong> found them. <span class="star">&#9733; Travis&rsquo;s tile opens his real letter.</span></p>
+      </div>
+    </header>
+
+    <div class="gallery" id="gallery" role="list" aria-label="Eight voices of the Texas Revolution"></div>
+
+    <footer class="app-foot">
+      Made for 7th Grade Texas History &middot; TEKS 7.3B, 7.20A
+    </footer>
+  </div>
+
+  <!-- ===== Travis letter modal ===== -->
+  <div class="letter-overlay" id="letter-overlay" role="dialog" aria-modal="true" aria-labelledby="letter-title" hidden>
+    <div class="letter-modal">
+      <div class="letter-head">
+        <span class="lh-eyebrow">A Real Primary Source</span>
+        <h2 id="letter-title">Travis&rsquo;s Letter from the Alamo</h2>
+        <p class="lh-hint">February 24, 1836. <b>Tap the underlined words</b> &#128214; to learn what they mean.</p>
+        <button type="button" class="letter-close" id="letter-close" aria-label="Close the letter">&times;</button>
+      </div>
+      <div class="letter-scroll" id="letter-scroll">
+        <div class="letter-body">
+          <p class="l-place">Commandancy of the Alamo &mdash;<br>Bejar, Feby. 24th, 1836 &mdash;</p>
+          <p class="l-to">To the People of Texas &amp; All Americans in the World &mdash;</p>
+          <p class="l-salute">Fellow citizens &amp; <button type="button" class="gloss" data-word="compatriots">compatriots</button> &mdash;</p>
+          <p>
+            I am <button type="button" class="gloss" data-word="besieged">besieged</button>, by a thousand or more of the Mexicans under Santa Anna &mdash; I have sustained a continual <button type="button" class="gloss" data-word="bombardment">Bombardment</button> &amp; <button type="button" class="gloss" data-word="cannonade">cannonade</button> for 24 hours &amp; have not lost a man &mdash; The enemy has demanded a <button type="button" class="gloss" data-word="surrender-at-discretion">surrender at discretion</button>, otherwise, the garrison are to be <button type="button" class="gloss" data-word="put-to-the-sword">put to the sword</button>, if the fort is taken &mdash; I have answered the demand with a cannon shot, &amp; our flag still waves proudly from the walls &mdash; <span class="l-vow">I shall never surrender or retreat.</span> Then, I call on you in the name of Liberty, of <button type="button" class="gloss" data-word="patriotism">patriotism</button> &amp; everything dear to the American character, to come to our aid, with all <button type="button" class="gloss" data-word="dispatch">dispatch</button> &mdash; The enemy is receiving <button type="button" class="gloss" data-word="reinforcements">reinforcements</button> daily &amp; will no doubt increase to three or four thousand in four or five days. If this call is neglected, I am determined to sustain myself as long as possible &amp; die like a soldier who never forgets what is due to his own honor &amp; that of his country &mdash; <span class="l-vow">Victory or Death.</span>
+          </p>
+          <p class="l-sign">
+            <span class="nm">William Barret Travis</span><br>
+            Lt. Col. comdt.
+          </p>
+          <p class="l-ps">
+            P.S. The Lord is on our side &mdash; When the enemy appeared in sight we had not three bushels of corn &mdash; We have since found in deserted houses 80 or 90 bushels &amp; got into the walls 20 or 30 head of <button type="button" class="gloss" data-word="beeves">Beeves</button>. &mdash; Travis
+          </p>
+        </div>
+
+        <div class="gloss-pop" id="gloss-pop" role="status" hidden>
+          <span class="gp-arrow" id="gp-arrow"></span>
+          <button type="button" class="gp-close" id="gp-close" aria-label="Close definition">&times;</button>
+          <span class="gp-word" id="gp-word"></span>
+          <span class="gp-def" id="gp-def"></span>
+        </div>
+      </div>
+      <div class="letter-foot">
+        Travis died when the Alamo fell on March 6, 1836 &mdash; but these words rode to San Jacinto.
+      </div>
+    </div>
+  </div>
+
+  <p class="sr-only" id="live-region" aria-live="polite"></p>
+
+<script>
+/* ============================================================
+   DATA  (facts pinned on Opus, prose written on Fable — see COPY.md)
+   ============================================================ */
+const PEOPLE = [
+  {
+    id:"austin", name:"Stephen F. Austin", tag:"The Peacemaker",
+    image:"assets/images/austin.jpg",
+    alt:"Portrait of Stephen F. Austin, a calm, thoughtful man in an 1830s dark coat.",
+    story:"Stephen F. Austin brought the first 300 American families to Texas. For years he kept the peace between his colonists and Mexico. Then Mexico jailed him for over a year, though he had broken no law. He came home in 1835 sure of a hard truth: war was the only road left.",
+    voiceLabel:"In his words",
+    voice:"“War is our only resource.”",
+    voiceNote:"his own written words, 1835",
+    found:"April 1836 found him far away in the United States, asking for money, arms, and friends for the brand-new republic."
+  },
+  {
+    id:"travis", name:"William B. Travis", tag:"The Alamo’s Voice",
+    image:"assets/images/travis.jpg", hasLetter:true,
+    alt:"Portrait of William B. Travis, a young commander with steady eyes, the Alamo wall behind him.",
+    story:"William B. Travis was just 26 when he took command of the Alamo. Surrounded by Santa Anna’s army, he wrote a letter to the world asking for help. He promised never to give up — and he never did. He died when the Alamo fell on March 6, 1836, but his letter outlived him.",
+    voiceLabel:"In his words",
+    voice:"“I shall never surrender or retreat… Victory or Death.”",
+    voiceNote:"his real letter, February 24, 1836",
+    found:"April 1836 found his words still fighting. At San Jacinto, soldiers charged shouting “Remember the Alamo!”"
+  },
+  {
+    id:"seguin", name:"Juan N. Seguín", tag:"Tejano Captain",
+    image:"assets/images/seguin.jpg",
+    alt:"Portrait of Juan N. Seguín, a young Tejano cavalry captain, confident and watchful.",
+    story:"Juan Seguín was a Tejano — a Texan with Mexican roots — from San Antonio. He stood inside the Alamo during the siege. Travis chose him to ride through the enemy lines and carry a call for help. He lived to fight at San Jacinto — and in 1837, he returned to bury the Alamo’s defenders with honor.",
+    voiceLabel:"As history remembers",
+    voice:"As he saw it, Texas was Tejano ground too — his home, worth every mile he rode.",
+    voiceNote:"",
+    found:"April 1836 found him on horseback at San Jacinto, leading Tejano cavalry in the charge that freed Texas."
+  },
+  {
+    id:"houston", name:"Sam Houston", tag:"The General Who Waited",
+    image:"assets/images/houston.jpg",
+    alt:"Portrait of Sam Houston in a worn campaign coat, weathered and determined.",
+    story:"Sam Houston led the Texas army by doing the hardest thing: waiting. For weeks he retreated east, training his soldiers while angry voices begged him to turn and fight. He was saving his army for one right moment. At San Jacinto he found it — and won Texas in about eighteen minutes.",
+    voiceLabel:"As history remembers",
+    voice:"As he saw it, retreat wasn’t running away. It was choosing the ground where Texas would win.",
+    voiceNote:"",
+    found:"April 1836 found him striking at last — April 21, San Jacinto, victory, and Santa Anna captured the very next day."
+  },
+  {
+    id:"santaanna", name:"Antonio López de Santa Anna", tag:"Napoleon of the West",
+    image:"assets/images/santaanna.jpg",
+    alt:"Portrait of Antonio López de Santa Anna in a gold-trimmed general’s uniform, proud and commanding.",
+    story:"Antonio López de Santa Anna was Mexico’s president and its top general. Bold and gifted, he called himself the “Napoleon of the West.” To him, Texans were rebels breaking his country’s laws. His skill was real — and so was his cruelty, at the Alamo and at Goliad.",
+    voiceLabel:"As history remembers",
+    voice:"He named himself the “Napoleon of the West” — and he meant it.",
+    voiceNote:"",
+    found:"April 1836 found him a prisoner. Surprised at San Jacinto, the “Napoleon of the West” was captured by the republic he tried to crush."
+  },
+  {
+    id:"childress", name:"George Childress", tag:"The Declaration’s Pen",
+    image:"assets/images/childress.jpg",
+    alt:"Portrait of George Childress at a writing desk, quill in hand, focused and earnest.",
+    story:"While the Alamo fought for its life, George Childress sat down to write. At Washington-on-the-Brazos, he led the small committee that drafted the Texas Declaration of Independence. He finished in about a day. On March 2, 1836, Texas signed his words and became a nation — on paper, at least.",
+    voiceLabel:"As history remembers",
+    voice:"As he saw it, a new nation needed its reasons written down for the whole world to read.",
+    voiceNote:"",
+    found:"April 1836 found him watching the republic he put on paper fight to stay alive — and win at San Jacinto."
+  },
+  {
+    id:"zavala", name:"Lorenzo de Zavala", tag:"First Vice President",
+    image:"assets/images/zavala.jpg",
+    alt:"Portrait of Lorenzo de Zavala, a distinguished statesman in a dark coat, wise and kind-eyed.",
+    story:"Lorenzo de Zavala had already lived a full life in Mexico — governor, lawmaker, diplomat. When Santa Anna seized power, Zavala made a brave choice: Texas. He signed the Texas Declaration of Independence and became the republic’s first vice president. After San Jacinto, he opened his own home to the wounded as a hospital.",
+    voiceLabel:"As history remembers",
+    voice:"As he saw it, he had not left his ideals — his ideals had led him to Texas.",
+    voiceNote:"",
+    found:"April 1836 found him vice president of a nation only weeks old, tending the wounded of San Jacinto in his own house."
+  },
+  {
+    id:"fannin", name:"James Fannin", tag:"The Hard Lesson",
+    image:"assets/images/fannin.jpg",
+    alt:"Portrait of James Fannin in a militia officer’s coat, earnest and carrying a heavy weight.",
+    story:"James Fannin commanded nearly 400 men at Goliad. When the order came to fall back, he hesitated — a few days too long. His army was caught on open prairie, fought bravely, and surrendered. On March 27, 1836, Santa Anna ordered the prisoners executed, and Fannin died with his men.",
+    voiceLabel:"As history remembers",
+    voice:"The story goes that he faced the end like a soldier — calm, and thinking of his men.",
+    voiceNote:"",
+    found:"April 1836 found him gone — but “Remember Goliad!” charged beside “Remember the Alamo!” at San Jacinto."
+  }
+];
+
+const GLOSS = {
+  "compatriots":"People who share your country — your fellow countrymen.",
+  "besieged":"Surrounded by an enemy army so no one can get in or out.",
+  "bombardment":"A long, heavy attack with cannon fire that does not stop.",
+  "cannonade":"The roar of many cannons firing again and again.",
+  "surrender-at-discretion":"Give up with no promises — the winner decides what happens to you.",
+  "put-to-the-sword":"An old phrase that means killed, with no mercy shown.",
+  "patriotism":"Strong love for your country and the will to stand up for it.",
+  "dispatch":"An old word for speed — it means hurry, come fast.",
+  "reinforcements":"Fresh soldiers sent to make an army stronger.",
+  "beeves":"An old word for cattle — food on the hoof for hungry soldiers."
+};
+
+/* ============================================================
+   BUILD CARDS
+   ============================================================ */
+const galleryEl = document.getElementById('gallery');
+const liveRegion = document.getElementById('live-region');
+
+function initials(name){
+  const parts = name.replace(/[^A-Za-zÀ-ſ .]/g,'').trim().split(/\s+/);
+  const first = parts[0] ? parts[0][0] : '';
+  const last = parts.length > 1 ? parts[parts.length-1][0] : '';
+  return (first + last).toUpperCase();
+}
+
+function buildCard(p){
+  const slot = document.createElement('div');
+  slot.className = 'card-slot';
+  slot.setAttribute('role','listitem');
+
+  const card = document.createElement('div');
+  card.className = 'flip-card';
+
+  const letterFlag = p.hasLetter
+    ? `<span class="letter-flag" aria-hidden="true">&#128220; Letter</span>` : '';
+  const tapLabel = p.hasLetter ? 'Tap to meet him &amp; read his letter' : 'Tap to meet';
+
+  card.innerHTML = `
+    <div class="flip-inner">
+      <button type="button" class="flip-face flip-front${p.hasLetter ? ' has-letter':''}"
+              aria-expanded="false" aria-label="${p.name}, ${p.tag}. Tap to read more.">
+        ${letterFlag}
+        <span class="portrait">
+          <span class="monogram" aria-hidden="true">${initials(p.name)}</span>
+          <span class="mono-sub" aria-hidden="true">${p.tag}</span>
+          <img src="${p.image}" alt="${p.alt}" loading="lazy">
+        </span>
+        <span class="front-cap">
+          <span class="tag">${p.tag}</span>
+          <span class="nm">${p.name}</span>
+          <span class="tapme">${tapLabel} &#8635;</span>
+        </span>
+      </button>
+
+      <div class="flip-face flip-back" role="group" aria-label="${p.name} — details">
+        <span class="kicker">${p.tag}</span>
+        <h2>${p.name}</h2>
+        <div class="scrollbox">
+          <p class="story">${p.story}</p>
+          <div class="voice">
+            <span class="vlabel">${p.voiceLabel}</span>
+            <p class="vtext">${p.voice}</p>
+            ${p.voiceNote ? `<p class="vnote">— ${p.voiceNote}</p>` : ''}
+          </div>
+          <div class="found">
+            <span class="flabel">Where April 1836 found them</span>
+            <p>${p.found}</p>
+          </div>
+        </div>
+        <div class="back-controls">
+          <button type="button" class="back-btn flip-back-btn">&#8634; Back</button>
+          ${p.hasLetter ? `<button type="button" class="back-btn letter-btn">&#128220; Read his real letter</button>` : ''}
+        </div>
+      </div>
+    </div>
+  `;
+
+  const front = card.querySelector('.flip-front');
+  const backBtn = card.querySelector('.flip-back-btn');
+  const back = card.querySelector('.flip-back');
+
+  // handle broken/missing image -> show monogram placeholder
+  const img = card.querySelector('.portrait img');
+  img.addEventListener('error', () => { img.style.display = 'none'; });
+
+  function flip(open){
+    card.classList.toggle('is-flipped', open);
+    front.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open){ back.setAttribute('tabindex','-1'); back.focus({preventScroll:true}); }
+    else { front.focus({preventScroll:true}); }
+  }
+  front.addEventListener('click', () => flip(true));
+  backBtn.addEventListener('click', () => flip(false));
+
+  if (p.hasLetter){
+    card.querySelector('.letter-btn').addEventListener('click', openLetter);
+  }
+
+  slot.appendChild(card);
+  return slot;
+}
+
+PEOPLE.forEach(p => galleryEl.appendChild(buildCard(p)));
+
+/* mark scrollboxes that actually overflow, so the bottom fade only shows when true */
+function markScrollAffordance(){
+  document.querySelectorAll('.scrollbox').forEach(sb => {
+    sb.classList.toggle('has-more', sb.scrollHeight > sb.clientHeight + 2);
+  });
+}
+markScrollAffordance();
+window.addEventListener('resize', () => { clearTimeout(window.__voicesResizeT); window.__voicesResizeT = setTimeout(markScrollAffordance, 150); });
+document.querySelectorAll('.scrollbox').forEach(sb => {
+  sb.addEventListener('scroll', () => {
+    const atBottom = sb.scrollTop + sb.clientHeight >= sb.scrollHeight - 2;
+    sb.classList.toggle('has-more', !atBottom && sb.scrollHeight > sb.clientHeight + 2);
+  });
+});
+
+/* ============================================================
+   TRAVIS LETTER MODAL  +  tap-to-gloss
+   ============================================================ */
+const overlay   = document.getElementById('letter-overlay');
+const closeBtn  = document.getElementById('letter-close');
+const scrollEl  = document.getElementById('letter-scroll');
+const pop       = document.getElementById('gloss-pop');
+const popArrow  = document.getElementById('gp-arrow');
+const popWord   = document.getElementById('gp-word');
+const popDef    = document.getElementById('gp-def');
+const popClose  = document.getElementById('gp-close');
+let   lastFocus = null;
+let   activeGloss = null;
+
+function openLetter(){
+  lastFocus = document.activeElement;
+  overlay.hidden = false;
+  // force reflow so transition plays
+  void overlay.offsetWidth;
+  overlay.classList.add('open');
+  document.body.classList.add('modal-open');
+  hideGloss();
+  scrollEl.scrollTop = 0;
+  closeBtn.focus({preventScroll:true});
+}
+function closeLetter(){
+  overlay.classList.remove('open');
+  document.body.classList.remove('modal-open');
+  hideGloss();
+  const done = () => {
+    overlay.hidden = true;
+    overlay.removeEventListener('transitionend', done);
+  };
+  overlay.addEventListener('transitionend', done);
+  if (lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
+}
+
+closeBtn.addEventListener('click', closeLetter);
+overlay.addEventListener('click', e => { if (e.target === overlay) closeLetter(); });
+popClose.addEventListener('click', hideGloss);
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape'){
+    if (!pop.hidden){ hideGloss(); return; }
+    if (overlay.classList.contains('open')) closeLetter();
+  }
+});
+
+// simple focus trap inside the modal
+overlay.addEventListener('keydown', e => {
+  if (e.key !== 'Tab' || !overlay.classList.contains('open')) return;
+  const focusables = overlay.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])');
+  if (!focusables.length) return;
+  const first = focusables[0], last = focusables[focusables.length-1];
+  if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+});
+
+/* --- tap-to-gloss --- */
+scrollEl.addEventListener('click', e => {
+  if (e.target.closest('.gloss-pop')) return;      // clicks inside the popover
+  const g = e.target.closest('.gloss');
+  if (g){ toggleGloss(g); }
+  else { hideGloss(); }
+});
+
+function toggleGloss(btn){
+  if (activeGloss === btn && !pop.hidden){ hideGloss(); return; }
+  showGloss(btn);
+}
+
+function showGloss(btn){
+  const word = btn.dataset.word;
+  const def = GLOSS[word];
+  if (!def) return;
+  popWord.textContent = btn.textContent.trim();
+  popDef.textContent = def;
+
+  pop.hidden = false;
+  pop.style.visibility = 'hidden';           // measure first
+  const popW = pop.offsetWidth;
+
+  const sr = scrollEl.getBoundingClientRect();
+  const br = btn.getBoundingClientRect();
+  const contentLeft = (br.left - sr.left) + scrollEl.scrollLeft;
+  const contentTop  = (br.bottom - sr.top) + scrollEl.scrollTop + 8;
+
+  const minLeft = scrollEl.scrollLeft + 8;
+  const maxLeft = scrollEl.scrollLeft + scrollEl.clientWidth - popW - 8;
+  let left = Math.max(minLeft, Math.min(contentLeft, maxLeft));
+  pop.style.left = left + 'px';
+  pop.style.top  = contentTop + 'px';
+
+  // arrow points at the tapped word
+  const wordCenter = (br.left - sr.left) + scrollEl.scrollLeft + br.width/2;
+  const arrowX = Math.max(12, Math.min(wordCenter - left, popW - 12));
+  popArrow.style.left = arrowX + 'px';
+
+  pop.style.visibility = 'visible';
+
+  document.querySelectorAll('.gloss.is-active').forEach(x => x.classList.remove('is-active'));
+  btn.classList.add('is-active');
+  activeGloss = btn;
+  liveRegion.textContent = popWord.textContent + ': ' + def;
+}
+
+function hideGloss(){
+  pop.hidden = true;
+  if (activeGloss){ activeGloss.classList.remove('is-active'); activeGloss = null; }
+}
+</script>
+</body>
+</html>
