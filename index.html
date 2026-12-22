@@ -272,16 +272,12 @@
   .gloss.is-active{background:var(--amber);color:#3a2410;border-bottom-color:transparent;}
 
   .gloss-pop{
-    position:absolute;z-index:5;width:min(260px,74vw);
-    background:var(--navy-deep);color:#fff8ea;border-radius:10px;
-    padding:10px 12px 11px;box-shadow:0 8px 24px rgba(0,0,0,.4);
+    position:relative;flex:0 0 auto;
+    background:var(--navy-deep);color:#fff8ea;border-top:3px solid var(--amber);
+    padding:10px 40px 11px 16px;
     font-family:"Segoe UI",system-ui,sans-serif;
   }
   .gloss-pop[hidden]{display:none;}
-  .gloss-pop .gp-arrow{
-    position:absolute;top:-7px;width:14px;height:14px;background:var(--navy-deep);
-    transform:rotate(45deg);border-radius:2px;
-  }
   .gloss-pop .gp-word{display:block;font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--gold);margin-bottom:3px;}
   .gloss-pop .gp-def{font-size:14px;line-height:1.4;}
   .gloss-pop .gp-close{
@@ -354,13 +350,11 @@
             P.S. The Lord is on our side &mdash; When the enemy appeared in sight we had not three bushels of corn &mdash; We have since found in deserted houses 80 or 90 bushels &amp; got into the walls 20 or 30 head of <button type="button" class="gloss" data-word="beeves">Beeves</button>. &mdash; Travis
           </p>
         </div>
-
-        <div class="gloss-pop" id="gloss-pop" role="status" hidden>
-          <span class="gp-arrow" id="gp-arrow"></span>
-          <button type="button" class="gp-close" id="gp-close" aria-label="Close definition">&times;</button>
-          <span class="gp-word" id="gp-word"></span>
-          <span class="gp-def" id="gp-def"></span>
-        </div>
+      </div>
+      <div class="gloss-pop" id="gloss-pop" role="status" hidden>
+        <button type="button" class="gp-close" id="gp-close" aria-label="Close definition">&times;</button>
+        <span class="gp-word" id="gp-word"></span>
+        <span class="gp-def" id="gp-def"></span>
       </div>
       <div class="letter-foot">
         Travis died when the Alamo fell on March 6, 1836 &mdash; but these words rode to San Jacinto.
@@ -584,7 +578,6 @@ const overlay   = document.getElementById('letter-overlay');
 const closeBtn  = document.getElementById('letter-close');
 const scrollEl  = document.getElementById('letter-scroll');
 const pop       = document.getElementById('gloss-pop');
-const popArrow  = document.getElementById('gp-arrow');
 const popWord   = document.getElementById('gp-word');
 const popDef    = document.getElementById('gp-def');
 const popClose  = document.getElementById('gp-close');
@@ -656,26 +649,7 @@ function showGloss(btn){
   popDef.textContent = def;
 
   pop.hidden = false;
-  pop.style.visibility = 'hidden';           // measure first
-  const popW = pop.offsetWidth;
-
-  const sr = scrollEl.getBoundingClientRect();
-  const br = btn.getBoundingClientRect();
-  const contentLeft = (br.left - sr.left) + scrollEl.scrollLeft;
-  const contentTop  = (br.bottom - sr.top) + scrollEl.scrollTop + 8;
-
-  const minLeft = scrollEl.scrollLeft + 8;
-  const maxLeft = scrollEl.scrollLeft + scrollEl.clientWidth - popW - 8;
-  let left = Math.max(minLeft, Math.min(contentLeft, maxLeft));
-  pop.style.left = left + 'px';
-  pop.style.top  = contentTop + 'px';
-
-  // arrow points at the tapped word
-  const wordCenter = (br.left - sr.left) + scrollEl.scrollLeft + br.width/2;
-  const arrowX = Math.max(12, Math.min(wordCenter - left, popW - 12));
-  popArrow.style.left = arrowX + 'px';
-
-  pop.style.visibility = 'visible';
+  btn.scrollIntoView({block:'nearest'});     // the panel shrinks the letter, so keep the word in view
 
   document.querySelectorAll('.gloss.is-active').forEach(x => x.classList.remove('is-active'));
   btn.classList.add('is-active');
